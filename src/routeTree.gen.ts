@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as KanbanRouteImport } from './routes/kanban'
+import { Route as CountersRouteImport } from './routes/counters'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminTableNameRouteImport } from './routes/admin/$tableName'
@@ -17,6 +18,11 @@ import { Route as AdminTableNameRouteImport } from './routes/admin/$tableName'
 const KanbanRoute = KanbanRouteImport.update({
   id: '/kanban',
   path: '/kanban',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountersRoute = CountersRouteImport.update({
+  id: '/counters',
+  path: '/counters',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -38,12 +44,14 @@ const AdminTableNameRoute = AdminTableNameRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/counters': typeof CountersRoute
   '/kanban': typeof KanbanRoute
   '/admin/$tableName': typeof AdminTableNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/counters': typeof CountersRoute
   '/kanban': typeof KanbanRoute
   '/admin/$tableName': typeof AdminTableNameRoute
 }
@@ -51,20 +59,28 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/counters': typeof CountersRoute
   '/kanban': typeof KanbanRoute
   '/admin/$tableName': typeof AdminTableNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/kanban' | '/admin/$tableName'
+  fullPaths: '/' | '/admin' | '/counters' | '/kanban' | '/admin/$tableName'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/kanban' | '/admin/$tableName'
-  id: '__root__' | '/' | '/admin' | '/kanban' | '/admin/$tableName'
+  to: '/' | '/admin' | '/counters' | '/kanban' | '/admin/$tableName'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/counters'
+    | '/kanban'
+    | '/admin/$tableName'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  CountersRoute: typeof CountersRoute
   KanbanRoute: typeof KanbanRoute
 }
 
@@ -75,6 +91,13 @@ declare module '@tanstack/react-router' {
       path: '/kanban'
       fullPath: '/kanban'
       preLoaderRoute: typeof KanbanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/counters': {
+      id: '/counters'
+      path: '/counters'
+      fullPath: '/counters'
+      preLoaderRoute: typeof CountersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -114,6 +137,7 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  CountersRoute: CountersRoute,
   KanbanRoute: KanbanRoute,
 }
 export const routeTree = rootRouteImport

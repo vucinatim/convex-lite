@@ -4,6 +4,7 @@
 /* tslint:disable */
 
 import type * as columns from "../columns";
+import type * as counters from "../counters";
 import type * as tables from "../tables";
 import type * as tasks from "../tasks";
 
@@ -16,6 +17,7 @@ type ApiFromModules<Modules extends Record<string, any>> = {
 
 declare const fullApi: ApiFromModules<{
   columns: typeof columns;
+  counters: typeof counters;
   tables: typeof tables;
   tasks: typeof tasks;
 }>;

@@ -19,6 +19,14 @@ export const taskTable = sqliteTable("tasks", {
   description: text("description").notNull(),
 });
 
+export const countersTable = sqliteTable("counters", {
+  _id: text("_id").primaryKey(),
+  _createdAt: integer("_createdAt").notNull(),
+  _updatedAt: integer("_updatedAt").notNull(),
+  name: text("name").notNull(),
+  value: integer("value").notNull(),
+});
+
 // THE NEW PART: Define the relationship
 export const columnRelations = relations(columnsTable, ({ many }) => ({
   // A column has `many` tasks. The `tasks` property will be populated.
@@ -36,12 +44,14 @@ export const taskRelations = relations(taskTable, ({ one }) => ({
 export const tables = {
   columns: columnsTable,
   tasks: taskTable,
+  counters: countersTable,
 };
 
 // --- Export Drizzle tables (Still correct) ---
 export const schema = {
   columns: columnsTable,
   tasks: taskTable,
+  counters: countersTable,
   columnRelations,
   taskRelations,
 };

@@ -9,6 +9,10 @@ export const api = {
     deleteColumn: "columns:deleteColumn",
     getAllColumnsWithTasks: "columns:getAllColumnsWithTasks",
   },
+  counters: {
+    getCounter: "counters:getCounter",
+    incrementCounter: "counters:incrementCounter",
+  },
   tables: {
     getAdminTableData: "tables:getAdminTableData",
   },
